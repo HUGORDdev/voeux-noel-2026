@@ -8,8 +8,10 @@ export async function GET(request: Request) {
   const badgeText = "CARTE DE NOËL";
   const mainTitle = friendName
     ? `Un cadeau pour ${friendName}`
-    : "Tu as un cadeau";
-  const subtitle = "Touche la carte pour découvrir tes vœux de Noël.";
+    : "Joyeux Noël à tous";
+  const subtitle = friendName
+    ? "Touche la carte pour découvrir tes vœux de Noël."
+    : "Une surprise vous attend. Ouvrez la carte pour découvrir vos vœux.";
 
   return new ImageResponse(
     (
@@ -28,7 +30,6 @@ export async function GET(request: Request) {
           fontFamily: "sans-serif",
         }}
       >
-        {/* Cadre doré subtil */}
         <div
           style={{
             position: "absolute",
@@ -39,7 +40,6 @@ export async function GET(request: Request) {
           }}
         />
 
-        {/* Icône cadeau SVG */}
         <div
           style={{
             display: "flex",
@@ -63,7 +63,6 @@ export async function GET(request: Request) {
           </svg>
         </div>
 
-        {/* Badge */}
         <div
           style={{
             display: "flex",
@@ -80,7 +79,6 @@ export async function GET(request: Request) {
           {badgeText}
         </div>
 
-        {/* Titre principal */}
         <div
           style={{
             display: "flex",
@@ -95,7 +93,6 @@ export async function GET(request: Request) {
           {mainTitle}
         </div>
 
-        {/* Sous-titre */}
         <div
           style={{
             display: "flex",

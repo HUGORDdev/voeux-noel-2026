@@ -22,19 +22,21 @@ function getBaseUrl(): string {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
-  return "http://localhost:3000";
+  return "https://noel.hugord.tech";
 }
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const params = await searchParams;
   const friendName = extractFriendName(params.ami);
 
-  const pageTitle = friendName ? `Joyeux Noël, ${friendName}` : "Joyeux Noël";
+  // Sans ?ami= : "Joyeux Noël à tous" par défaut pour le partage du lien racine
+  const pageTitle = friendName ? `Joyeux Noël, ${friendName}` : "Joyeux Noël à tous";
   const shareTitle = friendName
     ? `${friendName}, tu as reçu un cadeau de Noël`
-    : "Tu as reçu un cadeau de Noël";
-  const description =
-    "Ouvre cette carte pour découvrir une surprise et mes vœux de Noël.";
+    : "Joyeux Noël à tous";
+  const description = friendName
+    ? "Ouvre cette carte pour découvrir une surprise et mes vœux de Noël."
+    : "Une petite surprise vous attend. Touchez ce lien pour ouvrir la carte et découvrir vos vœux de Noël.";
 
   const ogImageUrl = friendName
     ? `/api/og?ami=${encodeURIComponent(friendName)}`
@@ -47,6 +49,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: shareTitle,
       description,
+      url: friendName ? `/?ami=${encodeURIComponent(friendName)}` : "/",
       type: "website",
       locale: "fr_FR",
       siteName: "Vœux de Noël",

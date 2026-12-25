@@ -47,7 +47,7 @@ export function ChristmasCardExperience({
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="night-sky-bg relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-5 py-8">
+      <main className="night-sky-bg relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-5 pt-8 pb-20 sm:pb-24">
         <SnowCanvas />
 
         <div className="relative z-10 flex w-full max-w-md flex-col items-center text-center">

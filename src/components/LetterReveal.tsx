@@ -31,7 +31,7 @@ export function LetterReveal({ text, className = "" }: LetterRevealProps) {
       {words.map((word, wordIdx) => (
         <span key={`${word}-${wordIdx}`} className="inline-block whitespace-nowrap">
           {Array.from(word).map((char, idx) => {
-            const delay = 0.08 + charIndex * 0.042;
+            const delay = 0.06 + charIndex * 0.032;
             charIndex += 1;
 
             return (
@@ -39,12 +39,12 @@ export function LetterReveal({ text, className = "" }: LetterRevealProps) {
                 key={`${wordIdx}-${idx}-${char}`}
                 aria-hidden="true"
                 className="inline-block"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 16, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
-                  duration: 0.34,
+                  duration: 0.48,
                   delay,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease: [0.19, 1, 0.22, 1],
                 }}
               >
                 {char}

@@ -19,9 +19,12 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Joyeux Noël",
-  description: "Une carte de vœux de Noël personnalisée et lumineuse.",
+  metadataBase: new URL("https://noel.hugord.tech"),
+  title: "Joyeux Noël à tous",
+  description:
+    "Une petite surprise vous attend. Touchez ce lien pour ouvrir la carte et découvrir vos vœux de Noël.",
 };
+
 
 export const viewport: Viewport = {
   themeColor: "#071124",
