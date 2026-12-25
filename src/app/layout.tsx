@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "boxicons/css/boxicons.min.css";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({
     <html lang="fr" className={`${playfair.variable} ${jakarta.variable}`}>
       <body className="font-sans bg-midnight text-ivory antialiased selection:bg-gold/30 selection:text-ivory">
         {children}
+        <Analytics/>
       </body>
     </html>
   );
